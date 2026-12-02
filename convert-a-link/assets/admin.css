@@ -1,0 +1,37 @@
+.awin-aiv-settings td {
+    vertical-align: middle;
+}
+
+/* Width of the 1.8.5 "Step 2" label cell, so both sections' controls start at the same x. */
+.awin-aiv-settings td:first-child {
+    width: 257px;
+}
+
+/* Keep checkbox and Save on one centred line, like the Publisher ID row. */
+.awin-aiv-settings form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.awin-aiv-settings input[type="checkbox"] {
+    margin: 0;
+}
+
+.awin-aiv-warnings {
+    margin-top: 26px;
+}
+
+.awin-aiv-warning {
+    margin-bottom: 14px;
+}
+
+.awin-aiv-warning p {
+    margin: 0 0 8px;
+}
+
+/* WordPress inline notices span the full page; keep them to the width of the text above. */
+.awin-aiv-notice {
+    max-width: 600px;
+}

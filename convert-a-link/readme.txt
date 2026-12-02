@@ -1,13 +1,14 @@
 === Awin Publisher MasterTag ===
 Contributors: awinglobal
-Tags: awin, zanox, affiliate window, convert a link, affiliate marketing, Publisher MasterTag
-Requires at least: 4.0
-Tested up to: 6.9.4
-Stable tag: 1.8.5
+Tags: awin, affiliate marketing, Publisher MasterTag, convert a link, ai visibility
+Requires at least: 5.3
+Requires PHP: 7.0
+Tested up to: 7.2
+Stable tag: 2.0.0
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-The Awin Publisher MasterTag allows you to access and enable technology from Awin and our partners.
+The Awin Publisher MasterTag allows you to access and enable technology from Awin and our partners, and reports AI bot visits to Awin.
 
 == Description ==
 
@@ -21,6 +22,8 @@ Tracking Optimisation – stay up to date, always using the latest version of ou
 Convert-a-link - created for publishers to make the process of creating tracked affiliate links as easy as possible. This means that you can just add a standard link to your site and if this is going to one of the advertisers on the Awin network then it will ensure that this is tracked, allowing you to earn commission should the user end up making a purchase. Convert-a-Link also facilitates relationships and as soon as you send traffic to an Awin advertiser a program membership request is created. This makes it even easier as you no longer have to search and apply for advertisers to promote.
 
 adMission – the first open, affiliate disclosure tool. adMission can be setup to work with any network or monetised link, offering page level and link level disclosure. This helps publishers comply to their relevant regulatory guidelines and ensure commercial relationships are being disclosed as required.
+
+AI Visibility – reports visits from AI bots and crawlers (such as GPTBot or ClaudeBot) to Awin, so you can see how AI assistants discover and use your content. It runs automatically once your Publisher ID is saved, with no further setup, and can be turned off at any time on the settings page. Pages are never slowed down: the report is sent in the background after the page has been served.
 
 Depending on your region, Awin has multiple third party technologies available to use. Some of these third party tools may require a fee or a commission split to use. Full details can be found in the Awin interface or wiki.
 
@@ -48,6 +51,20 @@ For more information on the Publisher MasterTag the following may be useful:
 
 <li> Wiki link - https://wiki.awin.com/index.php/Publisher-MasterTag </li>
 <li> Company website – http://www.awin.com  </li>
+
+== External services ==
+
+This plugin connects to Awin services. You need an Awin publisher account to use it.
+
+Use of these services is subject to the Awin Publisher Terms: https://www.awin.com/gb/publisher-terms
+
+* Publisher MasterTag script, loaded on every front-end page from https://www.dwin2.com/pub.{publisherId}.min.js. Sent: your Publisher ID, the plugin version and the WordPress version.
+* AI bot list, downloaded from https://awin1.com/ai-bot-useragents.json every 6 hours. Sent: your Publisher ID.
+* AI visibility events, sent to https://api.awin.com only when a request's User-Agent matches a known AI bot. Sent: your Publisher ID, the site's domain, the requested URL including its path but without the query string, the Referer header including its path but without the query string, request method, response status code, the bot's User-Agent and Origin header, the bot's IP address (hashed by Awin before storage), the matched bot name and the plugin version. Other requests are not reported.
+
+The bot list download and AI visibility events also carry WordPress's standard User-Agent header, which includes your WordPress version and site address.
+
+The AI bot list download and AI visibility events stop when "Report AI bot visits to Awin" is unticked on the settings page. It is ticked by default.
 
 == Installation ==
 
@@ -86,6 +103,14 @@ This is the same piece of JavaScript so you would already have the Publisher Mas
 
 == Changelog ==
 
+= 2.0.0 =
+- Added AI Visibility. The plugin now reports visits from known AI bots and crawlers, such as GPTBot and ClaudeBot, to Awin. It starts automatically once a Publisher ID is saved and can be turned off at any time on the plugin's settings page.
+- Only requests from known AI bots are reported. Visits from regular browsers are not, and URLs are sent without query strings.
+- Reports are sent in the background after the page has been served, so page load times are not affected.
+- Added an AI Visibility status section to the settings page.
+- Uninstalling the plugin now removes all of its settings.
+- Requires WordPress 5.3 and PHP 7.0. Tested with 7.2.
+
 = 1.8.5 =
 - Added version query parameters to MasterTag URL (?v=wp_{wordpress_version}&wpp_{plugin_version})
 - Tested with 6.9.4
@@ -120,4 +145,5 @@ This is the same piece of JavaScript so you would already have the Publisher Mas
 - Re-branding Affiliate Window to Awin
 
 == Upgrade Notice ==
-The plugin is tested with wordpress version 6.0.1
+= 2.0.0 =
+Adds AI Visibility, which reports visits from known AI bots to Awin. On by default; you can turn it off on the plugin's settings page. Requires WordPress 5.3 and PHP 7.0.
