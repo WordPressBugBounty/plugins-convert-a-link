@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) exit;
 /*
 Plugin Name: Awin Publisher MasterTag
 Description: The Awin Publisher MasterTag allows you to access and enable technology from Awin and our partners, and reports AI bot visits to Awin for AI visibility insights.
-Version:     2.0.0
+Version:     2.0.1
 Requires at least: 5.3
 Requires PHP: 7.0
 Author:      awinglobal
@@ -16,7 +16,7 @@ License:     GPLv2
 define('PUBLISHER_MASTERTAG_ADMIN_SLUG', 'publisher-mastertag');
 
 /** This plugin's version, not the Publisher MasterTag script's. */
-define('PUBLISHER_MASTERTAG_PLUGIN_VERSION', '2.0.0');
+define('PUBLISHER_MASTERTAG_PLUGIN_VERSION', '2.0.1');
 
 define('PUBLISHER_MASTERTAG_DIR', plugin_dir_path(__FILE__));
 define('CAL_AIV_OPT_STATUS', 'cal_aiv_status');
@@ -27,6 +27,7 @@ define('CAL_AIV_TRANSIENT_RETRY_COUNT', 'cal_aiv_retry_count');
 
 require_once PUBLISHER_MASTERTAG_DIR . 'includes/helpers.php';
 require_once PUBLISHER_MASTERTAG_DIR . 'includes/class-cal-aiv-bot-list.php';
+require_once PUBLISHER_MASTERTAG_DIR . 'includes/class-cal-aiv-path-filter.php';
 require_once PUBLISHER_MASTERTAG_DIR . 'includes/class-cal-aiv-detector.php';
 require_once PUBLISHER_MASTERTAG_DIR . 'includes/class-cal-aiv-dispatcher.php';
 require_once PUBLISHER_MASTERTAG_DIR . 'includes/class-cal-aiv-cdn-checker.php';

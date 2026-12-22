@@ -4,7 +4,7 @@ Tags: awin, affiliate marketing, Publisher MasterTag, convert a link, ai visibil
 Requires at least: 5.3
 Requires PHP: 7.0
 Tested up to: 7.2
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,6 +103,9 @@ This is the same piece of JavaScript so you would already have the Publisher Mas
 
 == Changelog ==
 
+= 2.0.1 =
+- AI Visibility no longer reports WordPress system URLs, such as the REST API, feeds, sitemaps, embeds, and login, cart and checkout pages. Only visits to content pages are reported.
+
 = 2.0.0 =
 - Added AI Visibility. The plugin now reports visits from known AI bots and crawlers, such as GPTBot and ClaudeBot, to Awin. It starts automatically once a Publisher ID is saved and can be turned off at any time on the plugin's settings page.
 - Only requests from known AI bots are reported. Visits from regular browsers are not, and URLs are sent without query strings.
@@ -145,5 +148,8 @@ This is the same piece of JavaScript so you would already have the Publisher Mas
 - Re-branding Affiliate Window to Awin
 
 == Upgrade Notice ==
+= 2.0.1 =
+AI Visibility now reports visits to content pages only and skips WordPress system URLs.
+
 = 2.0.0 =
 Adds AI Visibility, which reports visits from known AI bots to Awin. On by default; you can turn it off on the plugin's settings page. Requires WordPress 5.3 and PHP 7.0.

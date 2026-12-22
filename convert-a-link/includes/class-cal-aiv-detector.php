@@ -12,6 +12,10 @@ class CAL_AIV_Detector {
             return;
         }
 
+        if (CAL_AIV_Path_Filter::is_excluded(self::get_request_path())) {
+            return;
+        }
+
         $bot_list = CAL_AIV_Bot_List::get_list();
         if (empty($bot_list)) {
             return;
@@ -64,6 +68,11 @@ class CAL_AIV_Detector {
 
     private static function get_full_url($host) {
         $scheme = is_ssl() ? 'https' : 'http';
+
+        return $scheme . '://' . $host . self::get_request_path();
+    }
+
+    private static function get_request_path() {
         $uri = self::strip_query(cal_aiv_server_value('REQUEST_URI'));
         // Apache passes an absolute-form request target ("GET https://host/path") through as-is.
         if ($uri !== null && preg_match('#^https?://#i', $uri)) {
@@ -71,7 +80,7 @@ class CAL_AIV_Detector {
             $uri = $path ? $path : '/';
         }
 
-        return $scheme . '://' . $host . ($uri === null || $uri === '' ? '/' : $uri);
+        return $uri === null || $uri === '' ? '/' : $uri;
     }
 
     // Query strings can carry emails or tokens, and /collect drops them anyway, so they never leave the site.
